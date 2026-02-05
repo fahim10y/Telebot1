@@ -1,0 +1,45 @@
+{% extends "base.html" %}
+{% block content %}
+<div class="row">
+    <div class="col-md-3">
+        <div class="card text-white bg-primary">
+            <div class="card-body">
+                <h5><i class="fas fa-users"></i> ইউজার</h5>
+                <h2>{{ users }}</h2>
+            </div>
+        </div>
+    </div>
+    <div class="col-md-3">
+        <div class="card text-white bg-success">
+            <div class="card-body">
+                <h5><i class="fas fa-wallet"></i> টোটাল ব্যালেন্স</h5>
+                <h2>{{ "%.2f"|format(balance) }} টাকা</h2>
+            </div>
+        </div>
+    </div>
+    <div class="col-md-3">
+        <div class="card text-white bg-warning">
+            <div class="card-body">
+                <h5><i class="fas fa-clock"></i> পেন্ডিং</h5>
+                <h2>{{ pending }}</h2>
+            </div>
+        </div>
+    </div>
+    <div class="col-md-3">
+        <div class="card text-white bg-info">
+            <div class="card-body">
+                <h5><i class="fas fa-cog"></i> সেটিংস</h5>
+                <a href="/settings" class="btn btn-light">এডিট</a>
+            </div>
+        </div>
+    </div>
+</div>
+<div class="row mt-4">
+    <div class="col-md-6">
+        <a href="/users" class="btn btn-primary w-100 mb-2"><i class="fas fa-users"></i> সকল ইউজার</a>
+    </div>
+    <div class="col-md-6">
+        <a href="/transactions" class="btn btn-success w-100 mb-2"><i class="fas fa-exchange-alt"></i> ট্রানজেকশন</a>
+    </div>
+</div>
+{% endblock %}
